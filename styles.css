@@ -1,0 +1,971 @@
+/* ================= DESIGN SYSTEM ================= */
+:root {
+    --primary: #006D77;
+    --secondary-light: #EDF6F9;
+    --secondary-accent: #E29578;
+    --text-dark: #1D1D1D;
+    --white: #ffffff;
+}
+
+/* Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Montserrat', sans-serif;
+    color: var(--text-dark);
+    background-color: var(--secondary-light);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: auto;
+}
+
+/* ================= NAVBAR ================= */
+.navbar {
+    position: fixed;
+    width: 100%;
+    padding: 20px 0;
+    transition: background 0.3s ease;
+    z-index: 1000;
+}
+
+.navbar.scrolled {
+    background: var(--primary);
+}
+
+.nav-content {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2rem;
+    color: var(--white);
+    letter-spacing: 2px;
+}
+
+.navbar ul {
+    display: flex;
+    gap: 20px;
+    list-style: none;
+}
+
+.navbar a {
+    text-decoration: none;
+    color: var(--white);
+    font-weight: 500;
+    display: inline-block; 
+    transition: color 0.3s ease, transform 0.3s ease; 
+}
+
+.navbar a:hover {
+    color: var(--secondary-accent); 
+    transform: translateX(5px); 
+}
+
+/* ================= MENU HAMBÚRGUER ================= */
+.menu-toggle {
+    display: none; 
+    flex-direction: column;
+    cursor: pointer;
+    gap: 5px;
+}
+
+/* Estilo das 3 barrinhas do menu */
+.bar {
+    width: 25px;
+    height: 3px;
+    background-color: var(--white);
+    transition: all 0.3s ease;
+}
+
+/* ================= HERO ================= */
+
+.hero-section {
+    position: relative;
+    width: 100%;
+    height: 80vh;
+    overflow: hidden;
+}
+
+.hero-slider {
+    display: flex;
+    width: 400%;
+    height: 100%;
+    transition: transform 1s ease-in-out;
+}
+
+.hero-slide {
+    position: relative;
+    width: 25%;
+    height: 100%;
+    flex-shrink: 0;
+}
+
+.hero-slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.hero-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 40%;
+    background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+    display: flex;
+    align-items: flex-end;
+}
+
+.hero-content {
+    margin-bottom: 50px;
+}
+
+.hero-content h1 {
+    font-size: 3rem;
+    font-weight: 700;
+    line-height: 1.1;
+    color: var(--white);
+    max-width: 800px;
+}
+
+
+/* ================= NEWS TICKER (CALENDÁRIO WSL) ================= */
+
+.news-ticker {
+    background-color: var(--text-dark); 
+    color: var(--white);
+    padding: 12px 0;
+    overflow: hidden;
+    white-space: nowrap;
+    display: flex;
+    align-items: center;
+}
+
+.ticker-track {
+    display: inline-flex;
+    gap: 50px;
+    animation: scroll-ticker 50s linear infinite;
+}
+
+.ticker-item {
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 600;
+    font-size: 0.9rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--secondary-accent);
+}
+
+.title {
+    color: var(--primary);
+    font-weight: 900;
+}
+
+
+.ticker-item .fi {
+    font-size: 1.2rem; 
+    margin-right: 5px; 
+    border-radius: 50%; 
+}
+
+.news-ticker:hover .ticker-track {
+    animation-play-state: paused;
+}
+
+
+/* ================= A ANIMAÇÃO ================= */
+@keyframes scroll-ticker {
+    0% {
+        transform: translateX(0);
+        }
+    100% {
+        transform: translateX(-50%);
+        }
+}
+
+
+/* ================= LIFESTYLE SECTION =================== */
+.lifestyle-section {
+    padding: 60px 0;
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 40px;
+    border-bottom: 2px solid var(--primary);
+    padding-bottom: 10px;
+}
+
+.section-header h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.5rem;
+    color: var(--primary);
+    letter-spacing: 2px;
+}
+
+
+/* =========== BOTÃO =========== */
+.btn-leiamais {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background-color: var(--secondary-accent);
+    color: var(--white);
+    padding: 10px 25px;
+    text-decoration: none;
+    font-weight: 600;
+    border-radius: 50px;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(226,149,120,0.3);
+}
+
+.btn-leiamais span {
+    transition: transform 0.3s ease;
+}
+
+.btn-leiamais:hover{
+    background-color: var(--primary);
+    transform: translateY(-3px);
+    box-shadow: 0 6px 20px rgba(0,109,119,0.4);
+}
+
+.btn-leiamais:hover span {
+    transform: translateX(5px);
+}
+
+.recipe-card {
+    display: flex;
+    background-color: var(--white);
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+}
+
+.recipe-image {
+    flex: 1;
+    min-height: 350px;
+}
+
+.recipe-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.recipe-content {
+    flex: 1;
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.recipe-tag {
+    color: var(--secondary-accent);
+    font-weight: 700;
+    font-size: 0.8rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 10px;
+}
+
+.recipe-content h3 {
+    font-size: 2rem;
+    color: var(--text-dark);
+    margin-bottom: 15px;
+    line-height: 1.2;
+}
+
+.recipe-content p {
+    color: #555;
+    margin-bottom: 25px;
+}
+
+.ingredients h4 {
+    color: var(--primary);
+    margin-bottom: 25px;
+}
+
+.ingredients ul {
+    list-style-type: none;
+}
+
+.ingredients li {
+    position: relative;
+    padding-left: 25px;
+    margin-bottom: 8px;
+    color: #444;
+}
+
+
+
+/* ================= SESSÃO PIPOCA (CSS GRID) ================= */
+.culture-section {
+    padding: 60px 0;
+}
+
+.culture-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px; 
+    margin-top: 20px;
+}
+
+@media (min-width: 900px) {
+    .culture-card.featured {
+        grid-column: span 2; 
+        display: flex; 
+    }
+    .featured .card-image {
+        flex: 1;
+        height: auto; 
+    }
+    .featured .card-content {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+    }
+}
+
+/* Estilo Base dos Cards */
+.culture-card {
+    background: var(--white);
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    display: flex;
+    flex-direction: column;
+}
+
+.culture-card:hover {
+    transform: translateY(-8px); 
+    box-shadow: 0 15px 30px rgba(0,0,0,0.1);
+}
+
+.card-image {
+    position: relative;
+    height: 220px;
+    overflow: hidden;
+}
+
+.card-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.6s ease;
+}
+
+.culture-card:hover .card-image img {
+    transform: scale(1.1); 
+}
+
+/* Etiqueta amarela em cima da foto */
+.category-badge {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    background: #e9c46a; 
+    color: var(--text-dark);
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+}
+
+.card-content {
+    padding: 25px;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.card-content h3 {
+    font-size: 1.4rem;
+    color: var(--text-dark);
+    margin-bottom: 15px;
+    line-height: 1.2;
+}
+
+.card-content p {
+    color: #555;
+    font-size: 0.95rem;
+    margin-bottom: 25px;
+}
+
+/* --- RODAPÉ E BOTÃO DE LIKE --- */
+.card-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    border-top: 1px solid #eee;
+    padding-top: 15px;
+    margin-top: auto; 
+}
+
+.read-time {
+    font-size: 0.85rem;
+    color: #888;
+    font-weight: 600;
+}
+
+.like-btn {
+    background: none;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 1rem;
+    color: #888;
+    font-family: 'Montserrat', sans-serif;
+    transition: transform 0.2s;
+}
+
+.like-btn:hover {
+    transform: scale(1.1); 
+}
+
+.like-btn.liked .heart-icon,
+.like-btn.liked .like-count {
+    color: #e63946; 
+    font-weight: bold;
+}
+
+
+
+/* ================= PREVISÃO DE ONDAS E MAPA ================= */
+.forecast-section {
+    padding: 60px 0;
+}
+
+.forecast-section .section-header {
+    text-align: center;
+    border-bottom: 2px solid var(--primary);
+    margin-bottom: 40px;
+}
+
+/* O container que segura os cards e o mapa */
+.forecast-content {
+    display: flex;
+    gap: 30px;
+    align-items: stretch; 
+}
+
+.forecast-dashboard {
+    flex: 1; 
+    display: flex;
+    flex-wrap: wrap; 
+    gap: 15px;
+}
+
+.forecast-card {
+    background-color: var(--primary);
+    color: var(--white);
+    padding: 25px 20px;
+    border-radius: 15px;
+    flex: 1 1 calc(50% - 15px); 
+    text-align: center;
+    box-shadow: 0 10px 20px rgba(0, 109, 119, 0.2);
+    transition: transform 0.3s ease;
+}
+
+.forecast-card:hover {
+    transform: translateY(-5px);
+}
+
+.forecast-icon {
+    font-size: 2rem;
+    display: block;
+    margin-bottom: 5px;
+}
+
+.forecast-card h4 {
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    color: var(--secondary-light);
+    margin-bottom: 5px;
+}
+
+.forecast-card p {
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--secondary-accent);
+}
+
+/* Lado direito (Mapa) */
+.forecast-map {
+    flex: 1.5; 
+    border-radius: 15px;
+    overflow: hidden; 
+    box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+    min-height: 350px;
+}
+
+#google-map {
+    transition: opacity 0.5s ease-in-out; 
+    opacity: 1; 
+}
+
+
+#google-map,
+#forecast-location-name,
+.forecast-card { 
+    transition: opacity 0.5s ease-in-out;
+    opacity: 1; 
+}
+
+.fade-out {
+    opacity: 0 !important;
+}
+
+#wave-climate {
+    font-size: 1.4rem; 
+}
+
+
+/* ================= CLUBE MAKAI (NEWSLETTER) ================= */
+.newsletter-section {
+    position: relative;
+    background-image: url('assets/newsletter-bg.jpg'); 
+    background-size: cover;
+    background-position: center;
+    
+    background-attachment: fixed; 
+    border-radius: 20px;
+    overflow: hidden;
+    margin: 40px 0 80px 0;
+}
+
+.newsletter-overlay {
+    background: rgba(29, 29, 29, 0.85); 
+    padding: 80px 20px;
+    text-align: center;
+}
+
+.newsletter-content {
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.newsletter-content h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 3.5rem;
+    color: var(--white);
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+}
+
+.newsletter-content p {
+    color: #ddd;
+    margin-bottom: 30px;
+    font-size: 1.1rem;
+}
+
+/* --- O Formulário --- */
+#newsletter-form {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    flex-wrap: wrap; 
+}
+
+/* 1. O Input "Glassmorphism" (Translúcido e elegante) */
+#email-input {
+    padding: 15px 25px;
+    border-radius: 50px;
+    width: 100%;
+    max-width: 350px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+    
+    /* O novo visual premium */
+    background-color: rgba(255, 255, 255, 0.1); 
+    color: var(--white);
+    border: 1px solid rgba(255, 255, 255, 0.3); 
+}
+
+
+#email-input::placeholder {
+    color: rgba(255, 255, 255, 0.7);
+}
+
+/* Quando o usuário clica pra digitar */
+#email-input:focus {
+    background-color: rgba(255, 255, 255, 0.15); 
+    border-color: var(--secondary-accent);
+    outline: none;
+    
+    box-shadow: 0 0 15px rgba(226, 149, 120, 0.3); 
+}
+
+.newsletter-section .btn-leiamais {
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5) !important;
+}
+
+.newsletter-section .btn-leiamais:hover {
+    background-color: var(--white) !important; 
+    color: var(--text-dark) !important; 
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.8) !important; 
+}
+
+/* --- Dinâmicas do JavaScript --- */
+.hidden {
+    display: none !important;
+}
+
+#success-message {
+    background-color: var(--primary);
+    color: var(--white);
+    padding: 20px;
+    border-radius: 10px;
+    margin-top: 20px;
+    animation: fadeIn 0.5s;
+}
+
+#success-message h3 {
+    color: var(--secondary-accent);
+    margin-bottom: 5px;
+}
+
+/* Classe aplicada pelo JS se o email estiver errado */
+.error-shake {
+    animation: shake 0.4s;
+    border-color: #e63946 !important; /* Vermelho erro */
+}
+
+/* A animação de tremer a tela */
+@keyframes shake {
+    0% { transform: translateX(0); }
+    25% { transform: translateX(-10px); }
+    50% { transform: translateX(10px); }
+    75% { transform: translateX(-10px); }
+    100% { transform: translateX(0); }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+
+
+/* ================= FOOTER ================= */
+.site-footer {
+    background-color: var(--text-dark); 
+    color: var(--white);
+    padding: 70px 0 20px 0;
+}
+
+.footer-content {
+    display: flex;
+    justify-content: space-between;
+    gap: 40px;
+    flex-wrap: wrap; 
+    margin-bottom: 50px;
+}
+
+/* Tamanho das colunas */
+.footer-brand { flex: 2; min-width: 280px; }
+.footer-links, .footer-social { flex: 1; min-width: 160px; }
+
+/* Textos e Títulos */
+.footer-brand .logo {
+    font-size: 2.5rem;
+    margin-bottom: 15px;
+    color: var(--secondary-accent); 
+}
+
+.footer-brand p {
+    color: #aaa;
+    font-size: 0.95rem;
+    max-width: 350px;
+    line-height: 1.8;
+}
+
+.site-footer h3 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.5rem;
+    letter-spacing: 1px;
+    margin-bottom: 20px;
+    color: var(--white);
+}
+
+.footer-links ul { list-style: none; }
+.footer-links li { margin-bottom: 12px; }
+
+/* Links com efeitinho de deslizar */
+.footer-links a, .social-icons a {
+    color: #aaa;
+    text-decoration: none;
+    display: inline-block;
+    transition: color 0.3s ease, transform 0.3s ease;
+}
+
+.footer-links a:hover, .social-icons a:hover {
+    color: var(--secondary-accent); 
+    transform: translateX(5px); 
+}
+
+.social-icons {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+/* --- COPYRIGHT E ASSINATURA DA AGÊNCIA --- */
+.footer-bottom {
+    text-align: center;
+    padding-top: 25px;
+    border-top: 1px solid rgba(255, 255, 255, 0.05); 
+    color: #555; 
+    font-size: 0.85rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+}
+
+/* O Segredo da Zeus Digital Innovation */
+.agency-signature {
+    color: rgba(255, 255, 255, 0.07); 
+    font-size: 0.65rem;
+    text-transform: uppercase;
+    letter-spacing: 3px;
+    text-decoration: none;
+    transition: color 0.4s ease;
+}
+
+/* A assinatura só brilha se o mouse passar exatamente em cima dela */
+.agency-signature:hover {
+    color: rgba(255, 255, 255, 0.4); 
+}
+
+
+
+
+/* ================= COMBO LOGO (IMAGEM + TEXTO) ================= */
+
+.brand-combo, .brand-combo-footer {
+    display: flex;
+    align-items: center; /* Centraliza pelo meio exato da imagem e do texto */
+    gap: 12px; /* Distância harmônica entre a imagem e a escrita */
+    text-decoration: none;
+    margin-left: -20px;
+}
+
+/* 2. Proporção do HEADER (Topo) */
+.brand-img-header {
+    height: 80px; /* Bem maior para ter presença */
+    width: auto;
+    margin-top: 0;
+}
+
+.brand-combo .logo {
+    font-size: 2.5rem; /* Aumentamos a letra no topo pra bater com a imagem */
+    margin: 0;
+    line-height: 1; /* Remove espaços inúteis em cima e embaixo da fonte */
+    color: var(--white);
+    transform: translateY(-4px);
+}
+
+.logo {
+    margin-top: -20px;
+    margin-left: -613px;
+}
+
+.brand-combo:hover {
+    transform: scale(1.03); /* Leve pulso ao passar o mouse */
+    transition: transform 0.3s ease;
+}
+
+/* 3. Proporção do FOOTER (Rodapé) */
+.brand-img-footer {
+    height: 65px; /* Gigante e imponente no rodapé */
+    width: auto;
+}
+
+.brand-combo-footer .logo {
+    font-size: 3rem; /* Letra ainda maior pra acompanhar a imagem de 65px */
+    margin: 0;
+    line-height: 1;
+    color: var(--secondary-accent); /* Mantém o laranja da marca */
+}
+
+/* Garante o distanciamento da logo pro parágrafo de descrição no footer */
+.footer-brand .brand-combo-footer {
+    margin-bottom: 20px;
+    justify-content: flex-start;
+}
+
+
+
+/* ================= RESPONSIVO (MOBILE) ================= */
+@media (max-width: 768px) {
+    .menu-toggle {
+        display: flex; /* Mostra o botão no celular */
+        margin-left: auto;
+        margin-top: -5px;
+    }
+
+    .navbar ul {
+        display: flex;
+        flex-direction: column;
+        position: absolute;
+        top: 70px; 
+        left: -100%; 
+        width: 100%;
+        background-color: var(--primary);
+        text-align: center;
+        padding: 20px 0;
+        transition: left 0.4s ease; 
+    }
+
+    
+    .navbar ul.active {
+        left: 0; 
+    }
+
+    .hero-section {
+        height: 60vh;
+    }
+
+    .hero-content h1 {
+        font-size: 1.8rem;
+        line-height: 1.2;
+    }
+
+    .hero-overlay {
+        height: 60%;
+    }
+
+    .recipe-card {
+        flex-direction: column;
+    }
+
+    .recipe-image {
+        min-height: 250px;
+    }
+
+    .recipe-content {
+        padding: 25px;
+    }
+
+    .recipe-content h3 {
+        font-size: 1.6rem;
+    }
+
+    .forecast-content {
+        flex-direction: column; 
+        gap: 15px; 
+    }
+
+   
+    .forecast-dashboard {
+        flex-direction: row; 
+        flex-wrap: nowrap; 
+        gap: 8px; 
+    }
+
+    /* Redesenhando o Card pro Celular */
+    .forecast-card {
+        flex: 1; 
+        padding: 15px 5px; 
+        border-radius: 10px; 
+    }
+
+    .forecast-icon {
+        font-size: 1.3rem; 
+        margin-bottom: 2px;
+    }
+
+    .forecast-card h4 {
+        font-size: 0.65rem;
+        letter-spacing: 0px; 
+        margin-bottom: 2px;
+    }
+
+    .forecast-card p {
+        font-size: 1.1rem; 
+    }
+
+    /* O Mapa */
+    .forecast-map {
+        min-height: 280px; 
+        border-radius: 10px;
+    }
+
+
+    .footer-content {
+        flex-direction: column; 
+        text-align: center; 
+        gap: 40px;
+    }
+
+    .footer-brand p {
+        margin: 0 auto; 
+    }
+
+    
+    .footer-links a:hover, .social-icons a:hover {
+        transform: none; 
+    }
+
+
+    .brand-img-header {
+        height: 38px; /* Reduz levemente, mas continua com presença */
+    }
+
+    .brand-combo {
+        margin-left: 0; /* Tira a margem negativa no celular pra não sumir da tela */
+    }
+
+    .brand-img-header {
+        height: 65px;
+        margin-top: 15px; 
+    }
+
+    .brand-combo .logo {
+        font-size: 2rem; 
+        transform: translateY(-2px); /* Sobe só 2 pixels no celular porque a letra é menor */
+    }
+}
+
+
+
+/* ================= ANIMAÇÕES DE SCROLL ================= */
+.hidden-reveal {
+    opacity: 0;
+    transform: translateY(50px);
+    transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+}
+
+.show-reveal {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.recipe-card.hidden-reveal {
+    transition-delay: 0.2s; 
+}
